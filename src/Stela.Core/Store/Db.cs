@@ -12,10 +12,27 @@ public sealed class Db : IDisposable
     public Db(string path)
     {
         if (path != ":memory:") Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(path))!);
-        _c = new SqliteConnection(new SqliteConnectionStringBuilder { DataSource = path, Pooling = false }.ToString());
-        _c.Open();
+        _c = Open(path);
+        if (path != ":memory:" && Convert.ToInt32(Scalar("PRAGMA user_version")) == 0 && Scalar("SELECT 1 FROM sqlite_master WHERE type='table' AND name='entities'") != null && Scalar("SELECT 1 FROM sqlite_master WHERE type='table' AND name='turns'") == null)
+        {
+            try { Exec("PRAGMA wal_checkpoint(TRUNCATE);"); } catch (SqliteException) { }
+            _c.Dispose();
+            var dir = Path.GetDirectoryName(Path.GetFullPath(path))!;
+            var bak = Path.Combine(dir, "backups", $"{Path.GetFileNameWithoutExtension(path)}.legacy-{DateTime.Now:yyyyMMdd-HHmmss}-{Guid.NewGuid().ToString("n")[..6]}{Path.GetExtension(path)}");
+            Directory.CreateDirectory(Path.GetDirectoryName(bak)!);
+            File.Move(path, bak, true);
+            foreach (var ext in new[] { "-wal", "-shm" }) if (File.Exists(path + ext)) File.Delete(path + ext);
+            _c = Open(path);
+        }
         Exec("PRAGMA journal_mode=WAL; PRAGMA synchronous=NORMAL; PRAGMA foreign_keys=ON; PRAGMA busy_timeout=4000; PRAGMA cache_size=-4000;");
         Migrate();
+    }
+
+    static SqliteConnection Open(string path)
+    {
+        var c = new SqliteConnection(new SqliteConnectionStringBuilder { DataSource = path, Pooling = false }.ToString());
+        c.Open();
+        return c;
     }
 
     void Migrate()

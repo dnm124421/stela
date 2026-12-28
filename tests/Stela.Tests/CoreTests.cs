@@ -74,6 +74,28 @@ public class MemoryTests
         Assert.Null(r.Events.Publish("mail.received", new { id = 1 }, Origin.External, "gmail", "gmail:1"));
         Assert.Single(r.Events.Recent("mail."));
     }
+
+    [Fact] public void Legacy_database_without_turns_is_backed_up_and_migrated()
+    {
+        var dir = Path.Combine(Path.GetTempPath(), "stela-legacy-" + Guid.NewGuid().ToString("n"));
+        var dbPath = Path.Combine(dir, "stela.db");
+        try
+        {
+            Directory.CreateDirectory(dir);
+            using (var c = new Microsoft.Data.Sqlite.SqliteConnection($"Data Source={dbPath};Pooling=false"))
+            {
+                c.Open();
+                using var cmd = c.CreateCommand();
+                cmd.CommandText = "CREATE TABLE entities(entity_id TEXT PRIMARY KEY); CREATE TABLE tasks(task_id TEXT PRIMARY KEY);";
+                cmd.ExecuteNonQuery();
+            }
+            using var db = new Db(dbPath);
+            Assert.Equal(3, Convert.ToInt32(db.Scalar("PRAGMA user_version")));
+            Assert.NotNull(db.Scalar("SELECT 1 FROM sqlite_master WHERE type='table' AND name='turns'"));
+            Assert.Single(Directory.GetFiles(Path.Combine(dir, "backups"), "stela.legacy-*.db"));
+        }
+        finally { try { Directory.Delete(dir, true); } catch (IOException) { } }
+    }
 }
 
 public class GuardianTests
