@@ -12,9 +12,13 @@ release/
 *.spec
 .pytest_cache/
 
-# Release installers (uploaded to GitHub Releases, never committed)
+# Release installers & reference archives (never committed)
 STELA-Setup-*.exe
+ITACHI-Setup-*.exe
+ITACHI-main.zip
 *.sha256
+*.lnk
+vendor/webview2/
 
 # Local runtime state, personal configs, databases, logs, and secrets
 data/

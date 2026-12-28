@@ -1,6 +1,6 @@
 [project]
 name = "stela"
-version = "0.1.0"
+version = "0.2.0"
 description = "STELA — Autonomous Personal Intelligence System for Windows 11, Creator Ops, Voice, and Continuity"
 readme = "README.md"
 requires-python = ">=3.12"

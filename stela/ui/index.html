@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STELA HUD</title>
+  <link rel="stylesheet" href="/ui-assets/styles.css" />
+</head>
+<body class="mode-hud">
+  <!-- Subtle optional visor dim (toggled off in Ambient or transparent mode) -->
+  <div id="visor-backdrop" class="visor-backdrop"></div>
+
+  <!-- Full-viewport 60 FPS GPU/Canvas background layer for Awakening Eye modes (Nova/Tide/Ember/Frost/Verdant/Volt/Eclipse/Celestial) -->
+  <canvas id="bg-canvas" class="bg-canvas"></canvas>
+
+  <!-- Corner telemetry brackets & perimeter frame -->
+  <div id="hud-chrome" class="hud-chrome">
+    <div class="top-bar">
+      <div class="top-pill interactive" id="pill-voice" title="Toggle microphone level monitor">
+        <span class="pill-dot warn" id="voice-dot"></span>
+        <span id="voice-pill-text">Microphone ready</span>
+      </div>
+
+      <div class="crown interactive" id="crown-box">
+        <div class="crown-title">STELA</div>
+        <div class="crown-time" id="hud-clock">--:--</div>
+        <div class="crown-date" id="hud-date">---</div>
+      </div>
+
+      <div class="top-pill interactive" id="pill-core" title="Core & budget status">
+        <span class="pill-dot ok" id="core-dot"></span>
+        <span id="core-pill-text">Core connected · ₹0 guard</span>
+      </div>
+    </div>
+
+    <!-- Main 3-column cockpit layout -->
+    <div class="cockpit-grid">
+      <!-- LEFT COLUMN -->
+      <div class="col col-left">
+        <section class="panel interactive" id="panel-system">
+          <div class="panel-head">
+            <span class="panel-title">SYSTEM STATUS</span>
+            <button class="panel-close" data-close="panel-system" aria-label="Hide System Status">×</button>
+          </div>
+          <div class="panel-body">
+            <div class="stat-row">
+              <div class="stat-label"><span>Processor</span><span class="num" id="stat-cpu-val">0%</span></div>
+              <div class="seg-bar" id="bar-cpu"></div>
+            </div>
+            <div class="stat-row">
+              <div class="stat-label"><span>Memory</span><span class="num" id="stat-ram-val">0%</span></div>
+              <div class="seg-bar" id="bar-ram"></div>
+            </div>
+            <div class="stat-row">
+              <div class="stat-label"><span id="stat-gpu-name">Graphics</span><span class="num" id="stat-gpu-val">Active</span></div>
+              <div class="seg-bar" id="bar-gpu"></div>
+            </div>
+            <div class="stat-row">
+              <div class="stat-label"><span>Drive C</span><span class="num" id="stat-drive-val">-- GB free</span></div>
+              <div class="seg-bar" id="bar-drive"></div>
+            </div>
+            <div class="net-row">
+              <span>Down <strong class="num" id="net-down">0 KB/s</strong></span>
+              <span>Up <strong class="num" id="net-up">0 KB/s</strong></span>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel interactive" id="panel-cores">
+          <div class="panel-head">
+            <span class="panel-title">PROCESSOR CORES</span>
+            <span class="panel-meta num" id="cores-count">-- threads</span>
+          </div>
+          <div class="panel-body">
+            <canvas id="cores-canvas" width="320" height="156"></canvas>
+            <div class="panel-hint">Height is load, depth is the last seconds</div>
+          </div>
+        </section>
+
+        <section class="panel interactive" id="panel-console">
+          <div class="panel-head">
+            <span class="panel-title">VOICE &amp; COMMAND</span>
+            <span class="panel-meta" id="route-badge">FAST PATH</span>
+          </div>
+          <div class="panel-body">
+            <canvas id="wave-canvas" width="320" height="32"></canvas>
+            <form id="cmd-form" class="cmd-form">
+              <input id="cmd-input" type="text" autocomplete="off" placeholder="Type command (e.g. daily plan, awaken nova, open notepad)..." />
+              <button type="submit" class="btn-accent">Run</button>
+            </form>
+            <div class="cmd-reply" id="cmd-reply">Ready. Press Ctrl+Alt+Space anytime to toggle overlay.</div>
+          </div>
+        </section>
+      </div>
+
+      <!-- CENTER OPTICAL CORE + CONTEXTUAL CARD -->
+      <div class="col col-center">
+        <div class="eye-stage interactive" id="eye-stage">
+          <canvas id="eye-canvas" width="520" height="520"></canvas>
+          <div class="eye-mode-tag" id="eye-mode-tag">NORMAL · STANDBY</div>
+        </div>
+
+        <!-- Contextual Knowledge / Response Card (hidden unless triggered) -->
+        <section class="panel interactive context-card hidden" id="panel-context">
+          <div class="panel-head">
+            <span class="panel-title" id="ctx-title">CONTEXT</span>
+            <button class="panel-close" id="ctx-close" aria-label="Close Context">×</button>
+          </div>
+          <div class="panel-body ctx-body" id="ctx-body"></div>
+        </section>
+
+        <!-- Awakening Mode Picker Popup -->
+        <section class="panel interactive awaken-menu hidden" id="panel-awaken">
+          <div class="panel-head">
+            <span class="panel-title">AWAKENING EYE MODES</span>
+            <button class="panel-close" id="awaken-close" aria-label="Close Mode Picker">×</button>
+          </div>
+          <div class="awaken-grid" id="awaken-grid"></div>
+        </section>
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <div class="col col-right">
+        <section class="panel interactive" id="panel-today">
+          <div class="panel-head">
+            <span class="panel-title">TODAY</span>
+            <span class="panel-meta" id="today-window">--</span>
+          </div>
+          <div class="panel-body timeline-list" id="today-list">
+            <div class="empty-note">Loading routine and commitments...</div>
+          </div>
+        </section>
+
+        <section class="panel interactive" id="panel-storage">
+          <div class="panel-head">
+            <span class="panel-title">STORAGE</span>
+            <span class="panel-meta num" id="storage-total">-- free</span>
+          </div>
+          <div class="panel-body storage-bars" id="storage-bars"></div>
+        </section>
+
+        <section class="panel interactive" id="panel-accounts">
+          <div class="panel-head">
+            <span class="panel-title">ACCOUNTS &amp; CONNECTORS</span>
+            <button class="panel-close" data-close="panel-accounts" aria-label="Hide Accounts">×</button>
+          </div>
+          <div class="panel-body connectors-list" id="connectors-list"></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- BOTTOM DOCK -->
+    <nav class="dock interactive" id="hud-dock" aria-label="STELA Controls">
+      <button class="dock-btn" data-dock="talk" title="Toggle Microphone Monitor">
+        <span class="dock-ring"><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2Z"/></svg></span>
+        <span class="dock-label">Talk</span>
+      </button>
+      <button class="dock-btn" data-dock="type" title="Focus Command Bar">
+        <span class="dock-ring"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4V6Zm2 3v2h2V9H6Zm4 0v2h2V9h-2Zm4 0v2h4V9h-4Zm-8 4v2h12v-2H6Z"/></svg></span>
+        <span class="dock-label">Type</span>
+      </button>
+      <button class="dock-btn lit" data-dock="panel-today" title="Toggle Today Panel">
+        <span class="dock-ring"><svg viewBox="0 0 24 24"><path d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2H7Zm12 8H5v10h14V10Z"/></svg></span>
+        <span class="dock-label">Today</span>
+      </button>
+      <button class="dock-btn lit" data-dock="panel-system" title="Toggle System Status">
+        <span class="dock-ring"><svg viewBox="0 0 24 24"><path d="M3 13h4l3-7 4 12 3-5h4v2h-3l-4 7-4-12-3 5H3v-2Z"/></svg></span>
+        <span class="dock-label">System</span>
+      </button>
+      <button class="dock-btn lit" data-dock="panel-storage" title="Toggle Storage">
+        <span class="dock-ring"><svg viewBox="0 0 24 24"><path d="M4 5h16v6H4V5Zm0 8h16v6H4v-6Zm3-5v2h2V8H7Zm0 8v2h2v-2H7Z"/></svg></span>
+        <span class="dock-label">Storage</span>
+      </button>
+      <button class="dock-btn lit" data-dock="panel-accounts" title="Toggle Accounts">
+        <span class="dock-ring"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71m-3.48 3.48-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span>
+        <span class="dock-label">Accounts</span>
+      </button>
+      <button class="dock-btn" data-dock="awaken" title="Awakening Eye Modes &amp; Deep Focus">
+        <span class="dock-ring"><svg viewBox="0 0 24 24"><path d="M12 5C6.5 5 2 12 2 12s4.5 7 10 7 10-7 10-7-4.5-7-10-7Zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8Z"/></svg></span>
+        <span class="dock-label">Awaken</span>
+      </button>
+      <button class="dock-btn" data-dock="controls" title="Open Control Center">
+        <span class="dock-ring"><svg viewBox="0 0 24 24"><path d="M12 15.5A3.5 3.5 0 1 0 12 8.5a3.5 3.5 0 0 0 0 7Zm7.4-2.5.1-2-2.1-.6a5.8 5.8 0 0 0-.6-1.4l1.1-1.9-1.4-1.4-1.9 1.1c-.4-.3-.9-.5-1.4-.6L13 4h-2l-.6 2.1c-.5.1-1 .3-1.4.6L7.1 5.6 5.7 7l1.1 1.9c-.3.4-.5.9-.6 1.4L4 11v2l2.1.6c.1.5.3 1 .6 1.4L5.6 16.9 7 18.3l1.9-1.1c.4.3.9.5 1.4.6L11 20h2l.6-2.1c.5-.1 1-.3 1.4-.6l1.9 1.1 1.4-1.4-1.1-1.9c.3-.4.5-.9.6-1.4L19.4 13Z"/></svg></span>
+        <span class="dock-label">Controls</span>
+      </button>
+      <button class="dock-btn" data-dock="rest" title="Collapse to Ambient Eye (Click-through)">
+        <span class="dock-ring"><svg viewBox="0 0 24 24"><path d="M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12 19 6.4 17.6 5 12 10.6 6.4 5Z"/></svg></span>
+        <span class="dock-label">Rest</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- CONTROL CENTER MODAL (Editorial dark view inspired by first-steps.jpg) -->
+  <div id="control-center" class="control-center interactive hidden">
+    <aside class="cc-nav">
+      <div class="cc-brand">STELA</div>
+      <button class="cc-tab active" data-cc="keys">AI &amp; Keys</button>
+      <button class="cc-tab" data-cc="behavior">Behavior</button>
+      <button class="cc-tab" data-cc="memory">Memory</button>
+      <button class="cc-tab" data-cc="audit">Audit Log</button>
+      <button class="cc-tab" data-cc="about">System &amp; Safety</button>
+      <div class="cc-spacer"></div>
+      <button class="cc-close-btn" id="cc-close">Back to HUD</button>
+    </aside>
+    <main class="cc-main" id="cc-main"></main>
+  </div>
+
+  <!-- AMBIENT FLOATING ORB (Visible when Rest / Normal Ambient mode is active; rest of desktop is click-through) -->
+  <button id="ambient-orb" class="ambient-orb interactive hidden" title="Open STELA HUD (Ctrl+Alt+Space)">
+    <canvas id="ambient-canvas" width="96" height="96"></canvas>
+  </button>
+
+  <script src="/ui-assets/hud.js"></script>
+</body>
+</html>

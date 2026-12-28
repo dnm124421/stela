@@ -57,7 +57,9 @@ class TestEndToEndFoundation(unittest.TestCase):
         client = TestClient(app)
 
         self.assertEqual(client.get("/health").status_code, 200)
+        self.assertEqual(client.get("/").status_code, 200)
         self.assertEqual(client.get("/v1/status").status_code, 401)
+        self.assertEqual(client.get("/v1/telemetry").status_code, 401)
         self.assertEqual(
             client.get("/v1/status", headers={"Authorization": "Bearer wrong"}).status_code,
             401,
@@ -67,6 +69,16 @@ class TestEndToEndFoundation(unittest.TestCase):
         st = client.get("/v1/status", headers=headers)
         self.assertEqual(st.status_code, 200)
         self.assertTrue(st.json()["ok"])
+
+        tel = client.get("/v1/telemetry", headers=headers)
+        self.assertEqual(tel.status_code, 200)
+        tel_data = tel.json()
+        self.assertIn("system", tel_data)
+        self.assertGreaterEqual(len(tel_data["system"]["cores"]), 1)
+
+        upd = client.post("/v1/settings", json={"quiet_mode": True}, headers=headers)
+        self.assertEqual(upd.status_code, 200)
+        self.assertTrue(upd.json()["telemetry"]["settings"]["quiet_mode"])
 
         cmd = client.post("/v1/command", json={"command": "remember: editor = DaVinci"}, headers=headers)
         self.assertEqual(cmd.status_code, 200)
