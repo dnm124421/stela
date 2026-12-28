@@ -1,0 +1,38 @@
+# Python / build / packaging exclusions
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+.venv-build/
+venv/
+dist/
+build/
+release/
+*.egg-info/
+*.spec
+.pytest_cache/
+
+# Release installers (uploaded to GitHub Releases, never committed)
+STELA-Setup-*.exe
+*.sha256
+
+# Local runtime state, personal configs, databases, logs, and secrets
+data/
+logs/
+*.db
+*.db-wal
+*.db-shm
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Compiled native helpers (rebuilt via scripts/build_win_helper.py)
+helpers/bin/
+
+# IDE / OS
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini

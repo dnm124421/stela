@@ -1,0 +1,52 @@
+# STELA Public Baseline Configuration (Generic Defaults)
+# Put personal schedule/timezone/hardware overrides in data/local_config.yaml or .env (both gitignored).
+owner:
+  name: Owner
+  timezone: UTC
+  work_start: "09:00"
+  personal_time_start: "12:00"
+  personal_time_end: "12:45"
+  work_preparation_time: "08:50"
+  focus_review_time: "09:10"
+  upload_cadence_days: 7
+
+budget:
+  currency: INR
+  additional_spending_limit: 0.0
+  allow_paid_overage: false
+  prefer_local_when_offline: true
+
+modes:
+  autonomy: Balanced          # Observer | Balanced | Autonomous
+  discipline: Contextual      # Disabled | Gentle | Contextual | Authorized Enforcement
+  resource_profile: Balanced  # Eco | Balanced | Performance | Gaming | Recording | Heavy AI
+  execution_profile: Interactive # Interactive | Overnight
+  shutdown_after_overnight: false
+  privacy_mode: false
+  quiet_mode: false
+  reduced_motion: false
+  optical_theme: standard     # standard | stela-original
+  awakening_mode: normal      # normal | nova | tide | ember | frost | verdant | volt | eclipse | celestial
+
+paths:
+  data_dir: data
+  db_path: data/stela.db
+  logs_dir: logs
+  helper_exe: helpers/bin/stela-uia.exe
+
+voice:
+  provider_order:
+    - gemini_live
+    - secondary_realtime
+    - local_multilingual
+    - system_fallback
+  languages:
+    - en-IN
+    - hi-IN
+    - hinglish
+  wake_phrase: "stela"
+  interruption_target_ms: 150
+
+server:
+  host: "127.0.0.1"
+  port: 8765

@@ -1,0 +1,148 @@
+{
+  "normal": {
+    "id": "normal",
+    "name": "Normal",
+    "eye_core": "Restrained geometric reticle (no full-screen background)",
+    "background": "transparent",
+    "sound": "none",
+    "assistant_focus": "Default unobtrusive overlay",
+    "palette": {
+      "bg_primary": "rgba(18, 22, 30, 0.72)",
+      "accent": "#7DD3FC",
+      "text": "#F8FAFC",
+      "warn": "#F59E0B",
+      "ok": "#22C55E",
+      "optical": "#EF4444"
+    },
+    "fps_target": 60,
+    "grants_permissions": false
+  },
+  "nova": {
+    "id": "nova",
+    "name": "Nova",
+    "eye_core": "8-ray starburst, gold on indigo",
+    "background": "Slow star field with soft light bursts",
+    "sound": "Rising chime",
+    "assistant_focus": "Planning the day",
+    "palette": {
+      "bg_primary": "#0B1026",
+      "accent": "#FACC15",
+      "text": "#F8FAFC",
+      "glow": "#6366F1"
+    },
+    "fps_target": 60,
+    "grants_permissions": false
+  },
+  "tide": {
+    "id": "tide",
+    "name": "Tide",
+    "eye_core": "Three nested wave crescents, teal",
+    "background": "Deep ocean gradient, rippling caustics",
+    "sound": "Water swell",
+    "assistant_focus": "Research and reading",
+    "palette": {
+      "bg_primary": "#041C2C",
+      "accent": "#2DD4BF",
+      "text": "#F0FDFA",
+      "glow": "#0EA5E9"
+    },
+    "fps_target": 60,
+    "grants_permissions": false
+  },
+  "ember": {
+    "id": "ember",
+    "name": "Ember",
+    "eye_core": "Hexagon iris with drifting sparks, amber",
+    "background": "Dark charcoal with rising embers",
+    "sound": "Low ignition",
+    "assistant_focus": "Coding and building",
+    "palette": {
+      "bg_primary": "#141210",
+      "accent": "#F59E0B",
+      "text": "#FFFBEB",
+      "glow": "#EA580C"
+    },
+    "fps_target": 60,
+    "grants_permissions": false
+  },
+  "frost": {
+    "id": "frost",
+    "name": "Frost",
+    "eye_core": "Six-arm ice lattice, pale cyan",
+    "background": "Crystals growing from the edges",
+    "sound": "Glass tone",
+    "assistant_focus": "Focus: mute non-urgent alerts",
+    "palette": {
+      "bg_primary": "#0B1822",
+      "accent": "#A5F3FC",
+      "text": "#ECFEFF",
+      "glow": "#38BDF8"
+    },
+    "fps_target": 60,
+    "grants_permissions": false
+  },
+  "verdant": {
+    "id": "verdant",
+    "name": "Verdant",
+    "eye_core": "Spiral of leaves, emerald",
+    "background": "Misty forest light, floating motes",
+    "sound": "Wind and wood",
+    "assistant_focus": "Breaks and wellbeing reminders",
+    "palette": {
+      "bg_primary": "#061B14",
+      "accent": "#10B981",
+      "text": "#ECFDF5",
+      "glow": "#34D399"
+    },
+    "fps_target": 60,
+    "grants_permissions": false
+  },
+  "volt": {
+    "id": "volt",
+    "name": "Volt",
+    "eye_core": "Broken concentric arcs, violet-white",
+    "background": "Circuit traces pulsing with real task activity",
+    "sound": "Short electric tick",
+    "assistant_focus": "Computer control, with visible cursor",
+    "palette": {
+      "bg_primary": "#120D24",
+      "accent": "#E9D5FF",
+      "text": "#FAF5FF",
+      "glow": "#8B5CF6"
+    },
+    "fps_target": 60,
+    "grants_permissions": false
+  },
+  "eclipse": {
+    "id": "eclipse",
+    "name": "Eclipse",
+    "eye_core": "Black disc with thin corona, silver",
+    "background": "Near-black with a slow halo",
+    "sound": "Deep hum",
+    "assistant_focus": "Recording and gaming: silent, minimal",
+    "palette": {
+      "bg_primary": "#050507",
+      "accent": "#CBD5E1",
+      "text": "#F8FAFC",
+      "glow": "#64748B"
+    },
+    "fps_target": 30,
+    "grants_permissions": false
+  },
+  "celestial": {
+    "id": "celestial",
+    "name": "Celestial",
+    "eye_core": "Orbiting rings and nine points",
+    "background": "Nebula combining all palettes",
+    "sound": "Layered chord",
+    "assistant_focus": "Full overview of commitments",
+    "palette": {
+      "bg_primary": "#0A0E1E",
+      "accent": "#E2E8F0",
+      "text": "#FFFFFF",
+      "glow": "#818CF8"
+    },
+    "fps_target": 60,
+    "grants_permissions": false
+  }
+}
