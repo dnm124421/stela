@@ -1,6 +1,6 @@
 <div align="center">
 
-# ITACHI
+# STELA
 
 **A personal AI assistant for Windows that you talk to or type to**
 
@@ -12,11 +12,11 @@
 
 ### [Download the installer](https://github.com/techgptoffical/ITACHI/releases/latest)
 
-![The ITACHI cockpit, with demo data](docs/images/cockpit.jpg)
+![The STELA cockpit, with demo data](docs/images/cockpit.jpg)
 
 </div>
 
-ITACHI plans your day, remembers what you tell it, explains things with pictures, finds and opens files and apps, can press buttons for you, and shows it all in a glass cockpit over your desktop.
+STELA plans your day, remembers what you tell it, explains things with pictures, finds and opens files and apps, can press buttons for you, and shows it all in a glass cockpit over your desktop.
 
 **Contents:** [What it does](#what-it-does) · [Install](#install) · [Give it an AI](#give-it-an-ai) · [Use it](#use-it) · [Privacy](#privacy) · [Build it yourself](#build-it-yourself) · [Known limits](#known-limits) · [Contributing](#contributing) · [Licence](#licence)
 
@@ -39,32 +39,32 @@ It is free and open source. You bring your own AI: an online service with your o
 
 ## Install
 
-1. Download `ITACHI-Setup-0.9.0.exe` from the [latest release](https://github.com/techgptoffical/ITACHI/releases/latest) and run it. It needs 64-bit Windows 11, or Windows 10 version 2004 or newer, about 300 MB, and no administrator rights.
+1. Download `STELA-Setup-0.9.0.exe` from the [latest release](https://github.com/techgptoffical/ITACHI/releases/latest) and run it. It needs 64-bit Windows 11, or Windows 10 version 2004 or newer, about 300 MB, and no administrator rights.
 2. Windows may say **"Windows protected your PC"**, because the installer isn't signed with a paid certificate. Compare the file's SHA-256 with the one in `SHA256.txt` on the same page, then choose *More info*, *Run anyway*. If they differ, don't run it.
 
    ```powershell
-   Get-FileHash .\ITACHI-Setup-0.9.0.exe
+   Get-FileHash .\STELA-Setup-0.9.0.exe
    ```
-3. ITACHI opens, and its first page asks for an AI key.
+3. STELA opens, and its first page asks for an AI key.
 
    ![The first page of the settings](docs/images/first-steps.jpg)
 
-To remove it: Windows Settings, Apps, ITACHI. Your data is kept unless you tick the box.
+To remove it: Windows Settings, Apps, STELA. Your data is kept unless you tick the box.
 
 ## Give it an AI
 
-You need one of these. All are set under **Settings, AI**; type `settings` to ITACHI to open it.
+You need one of these. All are set under **Settings, AI**; type `settings` to STELA to open it.
 
 | Service | Where to get a key | Cost |
 |---|---|---|
-| Google Gemini | https://aistudio.google.com/apikey | has a free tier; also gives ITACHI its natural voice |
+| Google Gemini | https://aistudio.google.com/apikey | has a free tier; also gives STELA its natural voice |
 | OpenAI (ChatGPT) | https://platform.openai.com/api-keys | paid by use |
 | Anthropic (Claude) | https://platform.claude.com/settings/keys | paid by use |
 | OpenRouter | https://openrouter.ai/settings/keys | some models are free |
 | Groq | https://console.groq.com/keys | has a free tier |
 | Another address | anything that speaks the OpenAI format, such as Ollama or LM Studio | your own |
 
-Paste the key and press Enter. ITACHI checks it, picks a model, and you can choose another one. Keys are encrypted for your Windows account and are sent only to the service they belong to. **Never show a key in a video or a screenshot, and never put one in the source code.**
+Paste the key and press Enter. STELA checks it, picks a model, and you can choose another one. Keys are encrypted for your Windows account and are sent only to the service they belong to. **Never show a key in a video or a screenshot, and never put one in the source code.**
 
 Without the internet: **Settings, Offline** downloads a voice, speech recognition and an AI model. The last two need an NVIDIA card and the free [Microsoft Visual C++ runtime](https://aka.ms/vs/17/release/vc_redist.x64.exe); that page tells you if yours is missing.
 
@@ -83,7 +83,7 @@ Things to try: "what's my plan today", "add a task: edit the video by Friday", "
 
 ## Privacy
 
-Your memory, tasks and keys stay on your PC, in `%LOCALAPPDATA%\Itachi`. What you ask goes to the AI service you chose. Mail, memory and earlier chats are kept from an online AI unless you allow it. There is no account and no tracking. The full list is in [docs/SECURITY.md](docs/SECURITY.md).
+Your memory, tasks and keys stay on your PC, in `%LOCALAPPDATA%\Stela`. What you ask goes to the AI service you chose. Mail, memory and earlier chats are kept from an online AI unless you allow it. There is no account and no tracking. The full list is in [docs/SECURITY.md](docs/SECURITY.md).
 
 ## Build it yourself
 
@@ -91,9 +91,9 @@ You need Windows 10 or 11, the [.NET 10 SDK](https://dotnet.microsoft.com/downlo
 
 ```bash
 git clone https://github.com/techgptoffical/ITACHI.git
-cd ITACHI
+cd STELA
 bash scripts/get-models.sh small   # three small voice models, about 20 MB
-./run.sh                           # builds and starts ITACHI
+./run.sh                           # builds and starts STELA
 ./test.sh                          # runs the tests
 ```
 

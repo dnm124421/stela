@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><AssemblyName>stela-cli</AssemblyName><RootNamespace>Stela.Cli</RootNamespace></PropertyGroup>
+  <ItemGroup><ProjectReference Include="..\Stela.Core\Stela.Core.csproj" /></ItemGroup>
+</Project>
